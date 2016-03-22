@@ -3,7 +3,7 @@ Welcome to the DBAid wiki!
 
 |Column Name                     |Description                                       |
 |--------------------------------|--------------------------------------------------|
-|database name                   |database name description   adfadfadsfasgasgasgasgasgasgasgadg  adfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadgadfadfadsfasgasgasgasgasgasgasgadg                    |
+|database name                   |database name description                    |
 |capacity_warning_percent_free   |DATACOM-NZ\lukec                                  |
 |installed_on                    |                                                  |
 |program_name                    |(>^,^)> (SQL Team PS Collector Agent) <(^,^<)     |
@@ -17,11 +17,3 @@ Welcome to the DBAid wiki!
 |default_db_state                |CRITICAL                                          |
 |default_alwayson_state          |CRITICAL                                          |
 |default_alwayson_role           |CRITICAL                                          |
-|nagios_eventhistory_timespan_min|10                                                |
-|sanitize_dataset                |1                                                 |
-|public_encryption_key           |Generate public key using CLR project dbaid.keygen|
-|default_backup_freq             |26                                                |
-|default_backup_state            |WARNING                                           |
-|default_checkdb_freq            |170                                               |
-|default_checkdb_state           |WARNING                                           |
-|table_config_alwayson           |                                                  |
