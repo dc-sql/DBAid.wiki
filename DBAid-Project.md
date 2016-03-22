@@ -1,1 +1,1 @@
-Welcome to the DBAid wiki!
+## Welcome to the DBAid wiki!
