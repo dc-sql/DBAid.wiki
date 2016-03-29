@@ -3,8 +3,8 @@ Welcome to the DBAid wiki!
 
 |Column Name                     |Description                                       |
 |--------------------------------|--------------------------------------------------|
-|database name                   |database name description                    |
-|capacity_warning_percent_free   |DATACOM-NZ\lukec                                  |
+|database name                   |database name description                         |
+|capacity_warning_percent_free   |                                                  |
 |installed_on                    |                                                  |
 |program_name                    |(>^,^)> (SQL Team PS Collector Agent) <(^,^<)     |
 |audit_event_retention_day       |7                                                 |
