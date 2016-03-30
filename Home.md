@@ -6,10 +6,13 @@ Welcome to the DBAid wiki!
  * [Introduction]()
  * [Overview]()
 
-
 * [Installation and Configuration]()
  * [General Installation Considerations]()
- * [Installation of _dbaid database]()
- * [Installation of checkmk agent]()
- * [Installation of configg]()
- * [Installation of collector]()
+ * [dbaid database]()
+ * [checkmk agent]()
+ * [configg]()
+ * [collector]()
+
+* [Database objects and settings]()
+ *[Tables]()
+ *[Stored Procedures]()
