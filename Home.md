@@ -14,5 +14,5 @@ Welcome to the DBAid wiki!
  * [collector]()
 
 * [Database objects and settings]()
- *[Tables]()
- *[Stored Procedures]()
+ * [Tables]()
+ * [Stored Procedures]()
