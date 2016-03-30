@@ -6,7 +6,7 @@ Welcome to the DBAid wiki!
  * introduction
 
 
-*[Installation and Configuration]()
+* [Installation and Configuration]()
  * General Installation Considerations
  * Installation of _dbaid database
  * Installation of checkmk agent
