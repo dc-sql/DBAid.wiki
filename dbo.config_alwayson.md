@@ -6,8 +6,8 @@ This table is only applicable to SQL Server instances with AlwaysOn configured. 
 
 ### Columns
 
-| Column Name | Data Type | Default Value |
-| ----------- | --------- | ------------- |
+| Column Name | Data Type | Default Value | Description |
+| ----------- | --------- | ------------- | ----------- |
 | ag_id | uniqueidentifier |  |
 | ag_name | nvarchar |  |
 | ag_state_alert | nvarchar |  |
