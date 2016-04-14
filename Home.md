@@ -15,5 +15,5 @@ Welcome to the DBAid wiki!
 
 * [Database objects and settings]()
  * [Tables]()
-  * [dbo.CommandLog] ()
+  * [dbo.CommandLog] (https://github.com/dc-sql/DBAid.wiki.git)
  * [Stored Procedures]()
