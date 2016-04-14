@@ -31,7 +31,7 @@ Welcome to the DBAid wiki!
     * [deprecated.tbparameters]
 
   * [Stored Procedures]
-    * [chart.capacity])
+    * [chart.capacity]
     * [chart.perfcounter]
     * [check.alwayson]
     * [check.backup]
