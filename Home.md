@@ -14,7 +14,7 @@ Welcome to the DBAid wiki!
  * [collector]()
 
 * [Database objects and settings]()
- * [Tables]()
-   * [audit.event] ()
-   * [dbo.CommandLog] (https://github.com/dc-sql/DBAid/wiki/dbo.CommandLog)
- * [Stored Procedures]()
+  * [Tables]()
+    * [audit.event] ()
+    * [dbo.CommandLog] (https://github.com/dc-sql/DBAid/wiki/dbo.CommandLog)
+  * [Stored Procedures]()
