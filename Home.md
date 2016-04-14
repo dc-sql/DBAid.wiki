@@ -13,7 +13,7 @@ Welcome to the DBAid wiki!
  * [configg]()
  * [collector]()
 
-* [Database objects and settings]()
+* [Database Objects and Settings]()
   * [Tables]()
     * [audit.event] ()
     * [audit.login] ()
