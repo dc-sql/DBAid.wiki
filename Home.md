@@ -18,7 +18,7 @@ Welcome to the DBAid wiki!
     * [audit.event] ()
     * [audit.login] ()
     * [dbo.CommandLog] ()
-    * [dbo.config_alwayson] ()
+    * [dbo.config_alwayson] (https://github.com/dc-sql/DBAid/wiki/dbo.config_alwayson)
     * [dbo.config_database] ()
     * [dbo.config_job] ()
     * [dbo.config_perfcounter] ()
