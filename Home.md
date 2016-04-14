@@ -16,5 +16,7 @@ Welcome to the DBAid wiki!
 * [Database objects and settings]()
   * [Tables]()
     * [audit.event] ()
+    * [audit.login] ()
     * [dbo.CommandLog] (https://github.com/dc-sql/DBAid/wiki/dbo.CommandLog)
+    * [dbo.config_alwayson] ()
   * [Stored Procedures]()
