@@ -14,7 +14,7 @@ Welcome to the DBAid wiki!
  * [collector]()
 
 * [Common Tasks]
-  * [Setting default option for job monitoring] ()
+  * [Setting default option for job monitoring] (https://github.com/dc-sql/DBAid/wiki/Setting-the-Default-Option-for-Job-Monitoring)
 * [Database Objects and Settings]
   * [Tables]
     * [audit.event]
