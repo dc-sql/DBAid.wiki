@@ -13,6 +13,8 @@ Welcome to the DBAid wiki!
  * [configg]()
  * [collector]()
 
+* [Common Tasks]
+  * [Setting default option for job monitoring] ()
 * [Database Objects and Settings]
   * [Tables]
     * [audit.event]
