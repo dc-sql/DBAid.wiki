@@ -19,9 +19,9 @@ This query checks if jobs will be monitored, by default, when they are created. 
 
 This statement sets the default behaviour to "do not monitor":
 
-`UPDATE [_dbaid].[dbo].[static_parameters] 
-SET [value] = 0 
-WHERE name = 'DEFAULT_JOB_ENABLED';`
+    UPDATE [_dbaid].[dbo].[static_parameters]
+    SET [value] = 0 
+    WHERE name = 'DEFAULT_JOB_ENABLED';
 
 * How do I set _DBAid to monitor jobs, by default, when they are created?
 
