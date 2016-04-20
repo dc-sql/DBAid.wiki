@@ -6,10 +6,23 @@ In _DBAid a DBA can toggle a flag to enable/disable monitoring of a SQL Agent jo
 
 This query checks if a job named **Run Package** has monitoring enabled or disabled. A value of 0 = disabled. A value of 1 = enabled.
 
-SELECT is_enabled FROM [_DBAid].[dbo].[config_job] WHERE job_name = 'Run Package';
+`SELECT is_enabled FROM [_DBAid].[dbo].[config_job] WHERE [job_name] = 'Run Package';`
 
 * Will jobs be monitored, by default, when they are created?
 
 This query checks if jobs will be monitored, by default, when they are created. A value of 0 = monitoring of new jobs will be disabled. A value of 1 = monitoring of new jobs will be enabled.
 
+`SELECT [value] FROM [_DBAid].[dbo].[static_parameters] WHERE [name] = 'DEFAULT_JOB_ENABLED';`
+
 ### Altering the Default Behaviour
+* How do I set _DBAid to NOT monitor jobs, by default, when they are created?
+
+This statement sets the default behaviour to "do not monitor":
+
+`UPDATE [_dbaid].[dbo].[static_parameters] SET [value] = 0 WHERE name = 'DEFAULT_JOB_ENABLED';`
+
+* How do I set _DBAid to monitor jobs, by default, when they are created?
+
+This statement sets the default behaviour to "monitor":
+
+`UPDATE [_dbaid].[dbo].[static_parameters] SET [value] = 1 WHERE name = 'DEFAULT_JOB_ENABLED';`
