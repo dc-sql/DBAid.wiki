@@ -1,4 +1,15 @@
-Background / Summary### 
+### Background / Summary
 In _DBAid a DBA can toggle a flag to enable/disable monitoring of a SQL Agent job. The first time checkmk.exe runs a job is created a record is created for that job in _DBAid.dbo.config_job. The value (0 or 1) for the flag is populated from _DBAid.dbo.static_parameters. By default, after an installation of _DBAid this value will be 1. However, there may be servers where a DBA does not want jobs to monitored, by default, when they are created.
 
-Current State###
+### Current State
+* Is monitoring enabled or disabled for a particular job?
+
+This query checks if a job named **Run Package** has monitoring enabled or disabled. A value of 0 = disabled. A value of 1 = enabled.
+
+SELECT is_enabled FROM [_DBAid].[dbo].[config_job] WHERE job_name = 'Run Package';
+
+* Will jobs be monitored, by default, when they are created?
+
+This query checks if jobs will be monitored, by default, when they are created. A value of 0 = monitoring of new jobs will be disabled. A value of 1 = monitoring of new jobs will be enabled.
+
+### Altering the Default Behaviour
