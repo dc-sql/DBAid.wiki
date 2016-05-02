@@ -2,7 +2,7 @@ Welcome to the DBAid wiki!
 
 * [Copyright](https://github.com/dc-sql/DBAid/wiki/Copyright)
 
-* [Getting Started](https://github.com/dc-sql/DBAid/wiki/Getting-Started)
+* [Getting Started]
  * [Introduction]()
  * [Overview]()
 
