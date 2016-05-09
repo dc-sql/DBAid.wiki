@@ -23,36 +23,36 @@ This query checks if jobs will be monitored, by default, when they are created. 
 
 This statement sets the default behaviour to "do not monitor":
 
-    USE [_dbaid]`
-    GO`
+    USE [_dbaid]
+    GO
     
-    DISABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;`
-    DISABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];`
+    DISABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;
+    DISABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];
     
-    UPDATE [_dbaid].[dbo].[static_parameters]`
-    SET [value] = 0 `
-    WHERE name = 'DEFAULT_JOB_ENABLED';`
+    UPDATE [_dbaid].[dbo].[static_parameters]
+    SET [value] = 0
+    WHERE name = 'DEFAULT_JOB_ENABLED';
 
-    ENABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];`
-    ENABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;`
+    ENABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];
+    ENABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;
 
-N.B. Take note of additional commands to disable and enable the triggers.
+N.B. Take note of additional commands to disable and enable the triggers before and after the UPDATE.
 
 * How do I set _DBAid to monitor jobs, by default, when they are created?
 
 This statement sets the default behaviour to "monitor":
 
-    USE [_dbaid]`
-    GO`
+    USE [_dbaid]
+    GO
     
-    DISABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;`
-    DISABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];`
+    DISABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;
+    DISABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];
     
-    UPDATE [_dbaid].[dbo].[static_parameters] 
+    UPDATE [_dbaid].[dbo].[static_parameters]
     SET [value] = 1 
     WHERE name = 'DEFAULT_JOB_ENABLED';
 
-    ENABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];`
-    ENABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;`
+    ENABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];
+    ENABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;
 
-N.B. Take note of additional commands to disable and enable the triggers.
+N.B. Take note of additional commands to disable and enable the triggers before and after the UPDATE.
