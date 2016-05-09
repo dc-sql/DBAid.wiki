@@ -22,14 +22,71 @@
 **Code Commenting**
 
 
+**Code Formatting Transact-SQL**
+* Keywords are to be UPPER-CASE.
+* User names and aliases are to be lower-case.
+* Object references are to use two part naming, e.g. [schema].[object_name].
+* SQL clause Keywords are to start on newlines (except DISTINCT, TOP, and when part of conditional logic), e.g. 
+```SQL
+SELECT DISTINCT TOP(10) [col1]
+    ,[col2]
+FROM [schema].[table_name]
+WHERE [col1] = 1
+GROUP BY [col2]
+HAVING (SUM([col1) > 1)
+ORDER BY [Col1]
+    ,[col2];
+```
+* Commas are to start on newlines, with one tab indent on the parent keyword. e.g.  
+```SQL
+SELECT [col1] 
+    ,[col2] 
+FROM [schema].[table_name] 
+ORDER BY [col1] 
+    ,[col2];
+```
+* Object names (except functions and variables) are to be quoted with square brackets, e.g. 
+```SQL
+SELECT [col1]
+   ,@DB_ID() AS [db_id] 
+FROM [dbo].[table_name];
+```
+* Indent join conditions, e.g. 
+```
+SELECT [a].[col1]
+FROM [schema].[table_name1] AS [a]
+    INNER JOIN [schema].[table_name2] AS [b]
+        ON [a].[col1] = [b].[col1]
+WHERE [b],[col1] = 1;
+```
+* Indent inside conditional and code blocks, e.g. 
+```
+IF EXISTS (SELECT 1 FROM [schema].[table] WHERE [col1] = 1)
+    PRINT N'Hello World!';
+ELSE
+BEGIN
+    PRINT N'Hello World!';
+END
+```
+* End statements with a semi-colon ";".
+* Be as explicit when coding as possible, avoid short-cuts.
+ 
+
 **Naming Convention**
+* Schema names are to be lower-case single word names, e.g. [check], [chart], [maintenance], [health], etc.
+* Table/view names are to be lower-case with underscores between words, e.g. [hello_world].  
+* Procedure/function names are to be lower-case starting with a verb, and with underscores between words, e.g. [get_hello_world], [configure_hello_world], etc.
+* External parameters are to be lower-case with underscores between words, e.g. [@hello_world]. 
+* Output parameters are to be lower-case starting with "out", and with underscores between words, e.g. [@out_hello_world]. 
+* Internal use only parameters are to be lower-case starting with an underscore, and with underscores between words, e.g. [@_hello_world]. 
+* 
 
-
-**Default Behaviours**  
-Unless an operator/installer has actively changed the configuration during install, these are the required defaults:
-* All checks must be configured enabled.
-* Log data must be sanitize before being exposed to external channels.
-* Data that is logged in the database must be deleted after a default retention period. 
+**Principle Behaviours**  
+Unless an operator/installer has actively changed the configuration during install, these are the required principle behaviours:
+* All checks must be configured to enable.
+* Sensitive data must be sanitize before being exposed to external channels, e.g. logs.
+* Where historical records are stored in the database, a process must exist to delete aged records based on a default retention period.
+* All database check configurations are to be stored in the solution database. Other configurations including RDBMS native configurations are to be ignored. This is to consolidate and simplify day-to-day management of configurations.   
 
 **Adding New Check Procedures**
 
