@@ -20,11 +20,12 @@
 
 ## Database Programming
 **Code Commenting**
-* Add comments to describe business logic and reasoning to help future contributors. 
-* Use "\*/ /\*" when commenting, and avoid using double dash in-line comments "--".
+* Add code comments to describe business logic and reasoning to help future contributors. 
+* Use star slash to open comments, and slash star to close "\*/ /\*". Avoid using double dash in-line comments "--".
 ```SQL
-*/ This is my comment about the logic with reasoning /*
+*/ This is my comment about logic and reasoning /*
 ```
+
 
 **Code Formatting Transact-SQL**
 * Keywords are to be UPPER-CASE.
@@ -74,7 +75,7 @@ END
 ```
 * End statements with a semi-colon ";".
 * Be as explicit when coding as possible, avoid short-cuts.
- 
+
 
 **Naming Convention**
 * Schema names are to be lower-case single word names, e.g. [check], [chart], [maintenance], [health], etc.
