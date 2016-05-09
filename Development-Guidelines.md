@@ -25,7 +25,7 @@
 **Naming Convention**
 
 
-**Default Behaviours**
+**Default Behaviours**  
 Unless an operator/installer has actively changed the configuration during install, these are the required defaults:
 * All checks must be configured enabled.
 * Log data must be sanitize before being exposed to external channels.
