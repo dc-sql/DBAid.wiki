@@ -7,7 +7,7 @@
 * Efficiency
 * Usability
 
-**Prefered Programming Languages:**
+**Preferred Programming Languages:**
 * T-SQL
 * C# .NET
 * PowerShell
@@ -20,7 +20,11 @@
 
 ## Database Programming
 **Code Commenting**
-
+* Add comments to describe business logic and reasoning to help future contributors. 
+* Use "\*/ /\*" when commenting, and avoid using double dash in-line comments "--".
+```SQL
+*/ This is my comment about the logic with reasoning /*
+```
 
 **Code Formatting Transact-SQL**
 * Keywords are to be UPPER-CASE.
@@ -52,7 +56,7 @@ SELECT [col1]
 FROM [dbo].[table_name];
 ```
 * Indent join conditions, e.g. 
-```
+```SQL
 SELECT [a].[col1]
 FROM [schema].[table_name1] AS [a]
     INNER JOIN [schema].[table_name2] AS [b]
@@ -60,7 +64,7 @@ FROM [schema].[table_name1] AS [a]
 WHERE [b],[col1] = 1;
 ```
 * Indent inside conditional and code blocks, e.g. 
-```
+```SQL
 IF EXISTS (SELECT 1 FROM [schema].[table] WHERE [col1] = 1)
     PRINT N'Hello World!';
 ELSE
