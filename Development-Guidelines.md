@@ -21,9 +21,9 @@
 ## Database Programming
 **Code Commenting**
 * Add code comments to describe business logic and reasoning to help future contributors. 
-* Use star slash to open comments, and slash star to close "\*/ /\*". Avoid using double dash in-line comments "--".
+* Use slash star to open comments, and star slash to close "/\* \*/". Avoid using double dash in-line comments "--".
 ```SQL
-*/ This is my comment about logic and reasoning /*
+/* This is my comment about logic and reasoning */
 ```
 
 
