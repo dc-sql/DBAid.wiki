@@ -27,6 +27,8 @@ This statement sets the default behaviour to "do not monitor":
     SET [value] = 0 
     WHERE name = 'DEFAULT_JOB_ENABLED';
 
+N.B. Take note of additional commands to disable and enable the triggers.
+
 * How do I set _DBAid to monitor jobs, by default, when they are created?
 
 This statement sets the default behaviour to "monitor":
@@ -34,3 +36,5 @@ This statement sets the default behaviour to "monitor":
     UPDATE [_dbaid].[dbo].[static_parameters] 
     SET [value] = 1 
     WHERE name = 'DEFAULT_JOB_ENABLED';
+
+N.B. Take note of additional commands to disable and enable the triggers.
