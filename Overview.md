@@ -1,19 +1,19 @@
-##Overview
+## Overview
 
-###Client Deployment Files
+### Client Deployment Files
 
-* _dbaid_release_#_Create.sql
+* _dbaid_release_Create.sql
 * dbaid.collector.exe
 * dbaid.configg.exe
 * dbaid.checkmk.exe
 * DBAid Management Database
 
-_dbaid_release_#_Create.sql
+#### _dbaid_release_Create.sql
 
 The DBAid management database contains all the procedure logic. The script requires SQLCMD mode.
 DBAid Data Collector
 
-dbaid.collector.exe
+#### dbaid.collector.exe
 
 The DBAid Data Collector sends the log information back to the central server. The process connects to the DBAid management database where it compresses and encrypts the data returned by the procedures in the log schema, and then emails the files. 
 Config Genie Plug-In
