@@ -11,9 +11,9 @@
 
 ### Database Installation steps:
 
-•	Download latest recommended release from GitHub https://github.com/dc-sql/DBAid/releases
-•	Extract zip file to local directory, copy "Client" folder to deployment environment.
-•	On nominated SQL server for monitoring open script file "dbaid_release_Create.sql"
+* Download latest recommended release from GitHub https://github.com/dc-sql/DBAid/releases
+* Extract zip file to local directory, copy "Client" folder to deployment environment
+* On nominated SQL server for monitoring open script file "dbaid_release_Create.sql"
 
 #### Update SQLCMD variables:
 ```:setvar ClientDomain "@datacom.co.nz"```	Legacy value, from old system
