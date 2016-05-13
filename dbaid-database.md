@@ -15,7 +15,7 @@
 •	Extract zip file to local directory, copy “Client” folder to deployment environment.
 •	On nominated SQL server for monitoring open script file “dbaid_release_Create.sql”
 
-•	Update SQLCMD variables:
+#### Update SQLCMD variables:
 ```:setvar ClientDomain "@datacom.co.nz"```	Legacy value, from old system
 
 ```:setvar CollectorServiceAccount "NT AUTHORITY\SYSTEM"``` NT account for collection, recommended to be a domain account.
@@ -26,9 +26,9 @@
 
 ```:setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"``` location for config-genie    dbaid.configg.exe, this path is added to a SQL job “_dbaid_config_genie” which can be modified later if required .
 
-''':setvar Version "XXXXX"''' Build version from CodePlex, this variable should not be updated, it logged to the database extended properties and the version table.
+```:setvar Version "X.X.X"``` Build version from CodePlex, this variable should not be updated, it logged to the database extended properties and the version table.
 
-''':setvar DatabaseName "_dbaid"''' update if database name required to be changed, not thoroughly tested under a different name.
+```:setvar DatabaseName "_dbaid"``` update if database name required to be changed, not thoroughly tested under a different name.
 	
 * Change script to SQLCMD mode https://msdn.microsoft.com/en-US/library/ms174187.aspx
 * Execute script and review print messages on messages tab, script should complete successfully
