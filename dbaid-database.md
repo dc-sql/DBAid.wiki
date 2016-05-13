@@ -9,24 +9,22 @@
 * Assess deployment configuration below show two valid designs, open required firewall rules (SQL, SMTP, CheckMK if using).
 
 
-Database Installation steps:
+### Database Installation steps:
 
-•	Download latest recommended release from CodePlex
-https://dbaid.codeplex.com/releases/view/617290
-
+•	Download latest recommended release from GitHub https://github.com/dc-sql/DBAid/releases
 •	Extract zip file to local directory, copy “Client” folder to deployment environment.
 •	On nominated SQL server for monitoring open script file “dbaid_release_Create.sql”
 
 •	Update SQLCMD variables:
-:setvar ClientDomain "@datacom.co.nz"	Legacy value, from old system
+```:setvar ClientDomain "@datacom.co.nz"```	Legacy value, from old system
 
-:setvar CollectorServiceAccount "NT AUTHORITY\SYSTEM" NT account for collection, recommended to be a domain account.
+```:setvar CollectorServiceAccount "NT AUTHORITY\SYSTEM"``` NT account for collection, recommended to be a domain account.
 
-:setvar CheckServiceAccount "NT AUTHORITY\SYSTEM"	NT account for checkMK     recommended to be a domain account.
+```:setvar CheckServiceAccount "NT AUTHORITY\SYSTEM"```	NT account for checkMK     recommended to be a domain account.
 
-''':setvar PublicKey "Generate public key using CLR project dbaid.keygen"'''
+```:setvar PublicKey "Generate public key using CLR project dbaid.keygen"```
 
-''':setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"''' location for config-genie    dbaid.configg.exe, this path is added to a SQL job “_dbaid_config_genie” which can be modified later if required .
+```:setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"``` location for config-genie    dbaid.configg.exe, this path is added to a SQL job “_dbaid_config_genie” which can be modified later if required .
 
 ''':setvar Version "XXXXX"''' Build version from CodePlex, this variable should not be updated, it logged to the database extended properties and the version table.
 
