@@ -3,8 +3,7 @@ Welcome to the DBAid wiki!
 * [Copyright](https://github.com/dc-sql/DBAid/wiki/Copyright)
 
 * [Getting Started]
- * [Introduction]()
- * [Overview]()
+ * [Overview](https://github.com/dc-sql/DBAid/wiki/Overview)
 
 * [Installation and Configuration]()
  * [General Installation Considerations]()
