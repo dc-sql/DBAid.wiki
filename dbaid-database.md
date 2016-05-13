@@ -36,9 +36,9 @@
 * Run checkDB on _dbaid
 * If the script has completed successfully there will be new jobs created and disabled
 * SQL Maintenance jobs (Ola hallengren solution) https://ola.hallengren.com/ review documentation of site for configuration and parameters.
-* _dbaid_backup_system_full
-* _dbaid_backup_user_full
-* _dbaid_backup_user_tran
+- _dbaid_backup_system_full
+- _dbaid_backup_user_full
+- _dbaid_backup_user_tran
 * _dbaid_index_optimise_system
 * _dbaid_index_optimise_user
 * _dbaid_integrity_check_system
