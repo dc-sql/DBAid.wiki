@@ -12,8 +12,8 @@
 ### Database Installation steps:
 
 •	Download latest recommended release from GitHub https://github.com/dc-sql/DBAid/releases
-•	Extract zip file to local directory, copy “Client” folder to deployment environment.
-•	On nominated SQL server for monitoring open script file “dbaid_release_Create.sql”
+•	Extract zip file to local directory, copy "Client" folder to deployment environment.
+•	On nominated SQL server for monitoring open script file "dbaid_release_Create.sql"
 
 #### Update SQLCMD variables:
 ```:setvar ClientDomain "@datacom.co.nz"```	Legacy value, from old system
@@ -24,17 +24,18 @@
 
 ```:setvar PublicKey "Generate public key using CLR project dbaid.keygen"```
 
-```:setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"``` location for config-genie    dbaid.configg.exe, this path is added to a SQL job “_dbaid_config_genie” which can be modified later if required .
+```:setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"``` location for config-genie    dbaid.configg.exe, this path is added to a SQL job “_dbaid_config_genie” which can be modified later if required.
 
 ```:setvar Version "X.X.X"``` Build version from CodePlex, this variable should not be updated, it logged to the database extended properties and the version table.
 
 ```:setvar DatabaseName "_dbaid"``` update if database name required to be changed, not thoroughly tested under a different name.
-	
+
+
 * Change script to SQLCMD mode https://msdn.microsoft.com/en-US/library/ms174187.aspx
 * Execute script and review print messages on messages tab, script should complete successfully
 * Run checkDB on _dbaid
 * If the script has completed successfully there will be new jobs created and disabled
-* SQL Maintenance jobs (Ola hallengren solution) https://ola.hallengren.com/ review documentation of site for configuration and parameters
+* SQL Maintenance jobs (Ola hallengren solution) https://ola.hallengren.com/ review documentation of site for configuration and parameters.
 * _dbaid_backup_system_full
 * _dbaid_backup_user_full
 * _dbaid_backup_user_tran
