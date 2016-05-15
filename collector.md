@@ -22,8 +22,14 @@ Update details between <appSettings> most common scenarios will update highlight
     <add key="WorkingDirectory" value="C:\DBAid\DBAid-Collection" />
 ```	
 Created in the above step paste into config file
-    <add key="ProcessedFileRetentionDays" value="5"/>			in days processed/encrypted files are kept 
-    <add key="EmailSmtp" value="smtp.domain.co.nz" />		SMTP relay host name or IP
+```xml
+    <add key="ProcessedFileRetentionDays" value="5"/>			
+```
+in days processed/encrypted files are kept 
+```xml    
+<add key="EmailSmtp" value="smtp.domain.co.nz" />
+```
+SMTP relay host name or IP
     <add key="EmailTo" value="email.address@domain.co.nz" />		email to address, your recipient email address for processing
     <add key="EmailFrom" value="email.address@domain.co.nz" />	from address can detail the from client domain and host
     <add key="EmailSubject" value="DBAid SQL Collector XML" />		leave this as default
