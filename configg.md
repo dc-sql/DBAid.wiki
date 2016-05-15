@@ -7,18 +7,18 @@ Copy "dbaid.configg.exe" to the location set from your database script, enable a
 #### program flags
 
 ```
-			-server = "SQL Instance Name"
-			-db = "_dbaid"
-			-disablewmi = "false"
-			-disablemd = "false"
-			-logverbose = "false"
-			-emailsmtp = "smtp server"
-			-emailto= "recipient address"
-			-emailfrom = "from address"
-			-emailsubject = "subject details"
-			-emailbytelimit = 10000000
-			-emailattlimit = 15
-			-emailssl = "false"
-			-emailignoresslerror = "false"
-			-emailanonymous = "true"
+	-server = "SQL Instance Name"
+	-db = "_dbaid"
+	-disablewmi = "false"
+	-disablemd = "false"
+	-logverbose = "false"
+	-emailsmtp = "smtp server"
+	-emailto= "recipient address"
+	-emailfrom = "from address"
+	-emailsubject = "subject details"
+	-emailbytelimit = 10000000
+	-emailattlimit = 15
+	-emailssl = "false"
+	-emailignoresslerror = "false"
+	-emailanonymous = "true"
 ```
