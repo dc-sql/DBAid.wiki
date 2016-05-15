@@ -34,7 +34,7 @@ SMTP relay host name or IP
     <add key="EmailTo" value="email.address@domain.co.nz" />		
 ```
 email to address, your recipient email address for processing
-``xml
+```xml
     <add key="EmailFrom" value="email.address@domain.co.nz" />	
 ```
 from address can detail the from client domain and host
@@ -42,9 +42,11 @@ from address can detail the from client domain and host
     <add key="EmailSubject" value="DBAid SQL Collector XML" />		leave this as default
 ```
     <add key="EmailAttachmentByteLimit" value="10000000" />		default in bytes, convents to a max email size of 10mb.
+```xml
     <add key="EmailAttachmentCountLimit" value="12" />	max files attached per email sent, will split into new email if max is reached.
     <add key="EmailEnableSsl" value="false" />			set to true if your smtp server supports SSL
     <add key="EmailIgnoreSslError" value="false" />			Fall back to plaintext if error occurs.
     <add key="EmailAnonymous" value="false" />			if true sends email as anonymous.
     <add key="logVerbose" value="false"/>				adds stack trace to log output for debugging purposes
   </appSettings>
+```
