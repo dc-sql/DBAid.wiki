@@ -2,7 +2,7 @@
 
 Confirm that checkmk service is installed.
 Default directory "C:\Program Files (x86)\check_mk\"
-By default is configured to use localsystem which is fine to use, it must match want is used in the database setup. 
+By default is configured to use localsystem which is fine to use, it must match what is used in the database setup. 
 ```:setvar CheckServiceAccount "NT AUTHORITY\SYSTEM"```
 
 If a service account is used then it need to be added to the windows group "performance monitor users"
@@ -29,13 +29,17 @@ You can test the connections by manually running the dbaid.checkmk.exe in DOS, s
 
 Once connection strings are configured per instance edit the checkMK config file.
 C:\Program Files (x86)\check_mk\check_mk.ini
-Add key word “local” to sections line, this tells checkmk to run any exe in the local folder.
+Add key word "local" to sections line, this tells checkmk to run any exe in the local folder.
 Restart the checkmk service.
 
+```
 [global]
     # We need to update this in the production system
     # only_from = 127.0.0.1 192.168.56.0/24
     sections = check_mk winperf local
+```
 
+Once updated test checkmk agent
+```"C:\Program Files (x86)\check_mk\check_mk_agent.exe" test```
 
-Update the check via the Nagios/configurator or ask tools team to add.
+Update the check via the Nagios/configurator.
