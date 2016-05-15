@@ -21,6 +21,13 @@
 * External applications and service accounts must not be granted system administrator permissions directly on either the OS or DBMS. If elevated permissions are required, then the code will elevate permission briefly to achieve the desired outcome.  
 * Sensitive data must not be exported or exposed from SQL Server to external channels. An example of sensitive data includes (but not limited to), password hashes, or user database application data, etc. 
 
+**Principle Behaviours**  
+Unless an operator/installer has actively changed the configuration during install, these are the required principle behaviours:
+* All checks must be configured to enable.
+* Sensitive data must be sanitize before being exposed to external channels, e.g. logs.
+* Where historical records are stored in a database, a process must exist to delete aged records based on a default retention period.
+* All database check configurations are to be stored in the solution database. Other configurations including RDBMS native configurations are to be ignored. This is to consolidate and simplify day-to-day management of configurations.   
+
 
 ## Database Programming
 **Code Commenting**
@@ -88,14 +95,7 @@ END
 * External parameters are to be lower-case with underscores between words, e.g. [@hello_world]. 
 * Output parameters are to be lower-case starting with "out", and with underscores between words, e.g. [@out_hello_world]. 
 * Internal use only parameters are to be lower-case starting with an underscore, and with underscores between words, e.g. [@_hello_world]. 
-* 
 
-**Principle Behaviours**  
-Unless an operator/installer has actively changed the configuration during install, these are the required principle behaviours:
-* All checks must be configured to enable.
-* Sensitive data must be sanitize before being exposed to external channels, e.g. logs.
-* Where historical records are stored in the database, a process must exist to delete aged records based on a default retention period.
-* All database check configurations are to be stored in the solution database. Other configurations including RDBMS native configurations are to be ignored. This is to consolidate and simplify day-to-day management of configurations.   
 
 **Adding New Check Procedures**
 
