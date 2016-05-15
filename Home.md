@@ -8,7 +8,7 @@ Welcome to the DBAid wiki!
  * [dbaid database](https://github.com/dc-sql/DBAid/wiki/dbaid-database)
  * [checkmk agent]()
  * [configg]()
- * [collector]()
+ * [collector](https://github.com/dc-sql/DBAid/wiki/collector)
 
 * [Common Tasks]
   * [Setting default option for job monitoring] (https://github.com/dc-sql/DBAid/wiki/Setting-the-Default-Option-for-Job-Monitoring)
