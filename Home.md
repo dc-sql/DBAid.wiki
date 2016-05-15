@@ -6,7 +6,7 @@ Welcome to the DBAid wiki!
 
 * Installation and Configuration
  * [dbaid database](https://github.com/dc-sql/DBAid/wiki/dbaid-database)
- * [checkmk agent]()
+ * [checkmk]()
  * [configg]()
  * [collector](https://github.com/dc-sql/DBAid/wiki/collector)
 
