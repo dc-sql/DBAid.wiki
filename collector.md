@@ -11,13 +11,17 @@ https://github.com/dc-sql/DBAid/releases
 ```xml 
 <connectionStrings>
     <clear />
-    <add name=”HostName@instance” connectionString=”Server=Hostname\Instance;Database=_dbaid;Trusted_Connection=True;” />
-    <add name=”HostName” connectionString=”Server=Hostname;Database=_dbaid;Trusted_Connection=True;” />
- </connectionStrings>```
+    <add name="HostName@instance" connectionString="Server=Hostname\Instance;Database=_dbaid;Trusted_Connection=True;" />
+    <add name=”HostName” connectionString="Server=Hostname;Database=_dbaid;Trusted_Connection=True;" />
+ </connectionStrings>
+```
 
 Update details between <appSettings> most common scenarios will update highlighted values in green
+```xml
 <appSettings>
-    <add key="WorkingDirectory" value="C:\DBAid\DBAid-Collection" />	Created in the above step paste into config file
+    <add key="WorkingDirectory" value="C:\DBAid\DBAid-Collection" />
+```	
+Created in the above step paste into config file
     <add key="ProcessedFileRetentionDays" value="5"/>			in days processed/encrypted files are kept 
     <add key="EmailSmtp" value="smtp.domain.co.nz" />		SMTP relay host name or IP
     <add key="EmailTo" value="email.address@domain.co.nz" />		email to address, your recipient email address for processing
