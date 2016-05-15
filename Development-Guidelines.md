@@ -1,6 +1,10 @@
 # Development Guidelines
 
-## General
+## Windows Development Tools
+* https://git-for-windows.github.io/
+* https://visualstudio.github.com/
+
+## General Tips
 **Desired Code Attributes:**
 * Maintainability
 * Dependability
