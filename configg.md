@@ -23,7 +23,7 @@ Copy "dbaid.configg.exe" to the location set from your database script, enable a
 	-emailanonymous = "true"
 ```
 
-#### Standard configuration
+##### Standard configuration
 ```
 "C:\Datacom\dbaid.configg.exe" -server "SQLInstance" -db "_dbaid"
 ```
