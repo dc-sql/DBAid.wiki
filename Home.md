@@ -6,7 +6,7 @@ Welcome to the DBAid wiki!
 
 * Installation and Configuration
  * [dbaid database](https://github.com/dc-sql/DBAid/wiki/dbaid-database)
- * [checkmk]()
+ * [checkmk](https://github.com/dc-sql/DBAid/wiki/checkmk)
  * [configg](https://github.com/dc-sql/DBAid/wiki/configg)
  * [collector](https://github.com/dc-sql/DBAid/wiki/collector)
 
@@ -57,23 +57,6 @@ Welcome to the DBAid wiki!
     * [deprecated.ErrorLog]
     * [deprecated.Job]
     * [deprecated.Version]
-    * [fact.agentjob]
-    * [fact.alwayson]
-    * [fact.database]
-    * [fact.databasefile]
-    * [fact.databasemail]
-    * [fact.dbaid_config]
-    * [fact.instance]
-    * [fact.logshipping_primary]
-    * [fact.logshipping_secondary]
-    * [fact.maintenanceplan]
-    * [fact.mirroring]
-    * [fact.replication_publisher]
-    * [fact.replication_subscriber]
-    * [fact.resource_governor]
-    * [fact.security]
-    * [fact.serverobject]
-    * [fact.service]
     * [health.running_queries]
     * [log.audit]
     * [log.backup]
@@ -89,10 +72,3 @@ Welcome to the DBAid wiki!
     * [maintenance.index_optimize]
     * [maintenance.integrity_check]
     * [maintenance.reset_auditlogin]
-    * [process.blockqueue]
-    * [process.databasequeue]
-    * [process.deadlockqueue]
-    * [process.loginqueue]
-    * [process.mirrorqueue]
-    * [process.serverqueue]
-    * [process.stageauditlogin]
