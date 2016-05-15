@@ -1,12 +1,11 @@
 ## Collector Installation steps:
 
-•	Download latest recommended release from GitHub
-https://github.com/dc-sql/DBAid/releases
+* Download latest recommended release from GitHub https://github.com/dc-sql/DBAid/releases
 
-•	Extract zip file to local directory, copy “Client” folder to deployment environment.
-•	Copy “dbaid.collector.exe” and “dbaid.collector.exe.config” to nominated collection server in its own directory for example “C:\dbaid”
-•	Create working folder example “C:\dbaid\workingdir”
-•	Update configuration file “dbaid.collector.exe.config” the connection string details are kept between the connectionString tags in yellow, add multiple <add/> tags in blue for multiple hosts, update hostname and instance values highlighted in green using the same format “@” separates hosts with instance names, for more info about connection strings and XML https://msdn.microsoft.com/en-us/library/vstudio/ms254494(v=vs.100).aspx
+* Extract zip file to local directory, copy “Client” folder to deployment environment.
+* Copy "dbaid.collector.exe" and "dbaid.collector.exe.config" to nominated collection server in its own directory for example "C:\dbaid"
+* Create working folder example "C:\dbaid\workingdir"
+* Update configuration file "dbaid.collector.exe.config" the connection string details are kept between the connectionString tags in yellow, add multiple <add/> tags in blue for multiple hosts, update hostname and instance values highlighted in green using the same format “@” separates hosts with instance names, for more info about connection strings and XML https://msdn.microsoft.com/en-us/library/vstudio/ms254494(v=vs.100).aspx
 
 ```xml 
 <connectionStrings>
