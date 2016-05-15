@@ -18,7 +18,7 @@
 Update details between <appSettings> most common scenarios
 ```xml
 <appSettings>
-    <add key="WorkingDirectory" value="C:\DBAid\DBAid-Collection" />	Created in the above step paste into config file
+    <add key="WorkingDirectory" value="C:\DBAid\DBAid-Collection" />	<!-- Created in the above step paste into config file-->
     <add key="ProcessedFileRetentionDays" value="5"/>			in days processed/encrypted files are kept    
     <add key="EmailSmtp" value="smtp.domain.co.nz" />                   SMTP relay host name or IP
     <add key="EmailTo" value="email.address@domain.co.nz" />		email to address, your recipient
