@@ -22,3 +22,13 @@ Copy "dbaid.configg.exe" to the location set from your database script, enable a
 	-emailignoresslerror = "false"
 	-emailanonymous = "true"
 ```
+
+#### Standard configuration
+```
+"C:\Datacom\dbaid.configg.exe" -server "SQLInstance" -db "_dbaid"
+```
+
+##### Email configuration
+```
+"C:\Datacom\dbaid.configg.exe" -server "SQLInstance" -db "_dbaid" -EmailSmtp "xxx.xxx.xxx.xxx" -EmailTo "config@smtp.com" -EmailFrom "youremail@datacom.co.nz" -EmailSubject "SQL DBAid Config-Genie"
+```
