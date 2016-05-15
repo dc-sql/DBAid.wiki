@@ -28,7 +28,7 @@ By default leave these values alone, they toggle checks and chart monitoring off
 You can test the connections by manually running the dbaid.checkmk.exe in DOS, should return text output without error messages.
 
 Once connection strings are configured per instance edit the checkMK config file.
-C:\Program Files (x86)\check_mk\check_mk.ini
+```C:\Program Files (x86)\check_mk\check_mk.ini```
 Add key word "local" to sections line, this tells checkmk to run any exe in the local folder.
 Restart the checkmk service.
 
