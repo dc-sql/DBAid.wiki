@@ -3,3 +3,22 @@
 Copy "dbaid.configg.exe" to the location set from your database script, enable and run the SQL Agent job called "_dbaid_config_genie", confirm markdown file is created and job succeeds.
 
 ```:setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"``` location for config-genie dbaid.configg.exe, this path is added to a SQL job "_dbaid_config_genie" which can be modified later if required.
+
+#### program flags
+
+```
+			-server = "SQL Instance Name"
+			-db = "_dbaid"
+			-disablewmi = "false"
+			-disablemd = "false"
+			-logverbose = "false"
+			-emailsmtp = "smtp server"
+			-emailto= "recipient address"
+			-emailfrom = "from address"
+			-emailsubject = "subject details"
+			-emailbytelimit = 10000000
+			-emailattlimit = 15
+			-emailssl = "false"
+			-emailignoresslerror = "false"
+			-emailanonymous = "true"
+```
