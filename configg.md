@@ -32,3 +32,10 @@ Copy "dbaid.configg.exe" to the location set from your database script, enable a
 ```
 "C:\Datacom\dbaid.configg.exe" -server "SQLInstance" -db "_dbaid" -EmailSmtp "xxx.xxx.xxx.xxx" -EmailTo "config@smtp.com" -EmailFrom "youremail@datacom.co.nz" -EmailSubject "SQL DBAid Config-Genie"
 ```
+
+##### SQL job configuration
+_dbaid_config_genie
+```
+"C:\Datacom\dbaid.configg.exe" -server "$(ESCAPE_SQUOTE(SRVR))" -db "_dbaid" -EmailSmtp "xxx.xxx.xxx.xxx" -EmailTo "config@smtp.com" -EmailFrom "youremail@datacom.co.nz" -EmailSubject "SQL DBAid Config-Genie"
+```
+
