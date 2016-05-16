@@ -10,7 +10,7 @@ Welcome to the DBAid wiki!
  * [configg](https://github.com/dc-sql/DBAid/wiki/configg)
  * [collector](https://github.com/dc-sql/DBAid/wiki/collector)
 
-* [Common Tasks]
+* Common Tasks
   * [Setting default option for job monitoring] (https://github.com/dc-sql/DBAid/wiki/Setting-the-Default-Option-for-Job-Monitoring)
   * [Setting logshipping alerts] (https://github.com/dc-sql/DBAid/wiki/Setting-logshipping-alerts)
 * [Database Objects and Settings]
