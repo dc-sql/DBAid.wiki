@@ -2,7 +2,7 @@
 
 Confirm that checkmk service is installed.
 Default directory "C:\Program Files (x86)\check_mk\"
-By default is configured to use localsystem which is fine to use, it must match what is used in the database setup. 
+By default, CheckMK is configured to use localsystem, which is fine to use; but it must match what is used in the database setup. 
 ```:setvar CheckServiceAccount "NT AUTHORITY\SYSTEM"```
 
 If a service account is used then it needs to be added to the windows group "performance monitor users"
