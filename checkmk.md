@@ -5,7 +5,7 @@ Default directory "C:\Program Files (x86)\check_mk\"
 By default is configured to use localsystem which is fine to use, it must match what is used in the database setup. 
 ```:setvar CheckServiceAccount "NT AUTHORITY\SYSTEM"```
 
-If a service account is used then it need to be added to the windows group "performance monitor users"
+If a service account is used then it needs to be added to the windows group "performance monitor users"
 
 Copy "dbaid.checkmk.exe" and "dbaid.checkmk.exe.config" into "C:\Program Files (x86)\checkmk\local" folder edit the config:
 name should be either the "MSSQLSERVER" or the instance name if a name instance, this is appended in the Nagios interface.
