@@ -37,7 +37,7 @@
 * If the script has completed successfully there will be new jobs created and disabled
 
 
-SQL Maintenance jobs (Ola hallengren solution) https://ola.hallengren.com/ review documentation of site for configuration and parameters.
+SQL maintenance jobs (Ola Hallengren solution) https://ola.hallengren.com/ review documentation of site for configuration and parameters.
 * _dbaid_backup_system_full
 * _dbaid_backup_user_full
 * _dbaid_backup_user_tran
@@ -46,5 +46,5 @@ SQL Maintenance jobs (Ola hallengren solution) https://ola.hallengren.com/ revie
 * _dbaid_integrity_check_system
 * _dbaid_integrity_check_user
 * _dbaid_maintenance_history (removes maintenance msdb and log history)
-* _dbaid_config_genie Config-Genie (as-built document) creates a markdown formatted file on local file system
+* _dbaid_config_genie Config Genie (as-built document) creates a markdown formatted file on local file system
 * _dbaid_process_login Process login job is disabled by default, if the user wants to enable login auditing this job need to be enabled to process the notification service queue
