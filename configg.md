@@ -1,10 +1,10 @@
-## Configg Installation steps:
+## Configg Installation Steps:
 
 Copy "dbaid.configg.exe" to the location set from your database script, enable and run the SQL Agent job called "_dbaid_config_genie", confirm markdown file is created and job succeeds.
 
 ```:setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"``` location for config-genie dbaid.configg.exe, this path is added to a SQL job "_dbaid_config_genie" which can be modified later if required.
 
-#### program flags
+#### Program Flags
 
 ```
 	-server = "SQL Instance Name"
@@ -23,17 +23,17 @@ Copy "dbaid.configg.exe" to the location set from your database script, enable a
 	-emailanonymous = "true"
 ```
 
-##### Standard configuration
+##### Standard Configuration
 ```
 "C:\Datacom\dbaid.configg.exe" -server "SQLInstance" -db "_dbaid"
 ```
 
-##### Email configuration
+##### Email Configuration
 ```
 "C:\Datacom\dbaid.configg.exe" -server "SQLInstance" -db "_dbaid" -EmailSmtp "xxx.xxx.xxx.xxx" -EmailTo "config@smtp.com" -EmailFrom "youremail@datacom.co.nz" -EmailSubject "SQL DBAid Config-Genie"
 ```
 
-##### SQL job configuration
+##### SQL job Configuration
 _dbaid_config_genie
 ```
 "C:\Datacom\dbaid.configg.exe" -server "$(ESCAPE_SQUOTE(SRVR))" -db "_dbaid" -EmailSmtp "xxx.xxx.xxx.xxx" -EmailTo "config@smtp.com" -EmailFrom "youremail@datacom.co.nz" -EmailSubject "SQL DBAid Config-Genie"
