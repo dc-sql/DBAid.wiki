@@ -23,8 +23,8 @@
 
 **Principle Behaviours**  
 Unless an operator/installer has actively changed the configuration during install, these are the required principle behaviours:
-* All checks must be configured to enable.
-* Sensitive data must be sanitize before being exposed to external channels, e.g. logs.
+* All checks must be configured to enabled.
+* Sensitive data must be sanitized before being exposed to external channels, e.g. logs.
 * Where historical records are stored in a database, a process must exist to delete aged records based on a default retention period.
 * All database check configurations are to be stored in the solution database. Other configurations including RDBMS native configurations are to be ignored. This is to consolidate and simplify day-to-day management of configurations.   
 
@@ -42,7 +42,7 @@ Unless an operator/installer has actively changed the configuration during insta
 * Keywords are to be UPPER-CASE.
 * User names and aliases are to be lower-case.
 * Object references are to use two part naming, e.g. [schema].[object_name].
-* SQL clause Keywords are to start on newlines (except DISTINCT, TOP, and when part of conditional logic), e.g. 
+* SQL clause keywords are to start on newlines (except DISTINCT, TOP, and when part of conditional logic), e.g. 
 ```SQL
 SELECT DISTINCT TOP(10) [col1]
     ,[col2]
