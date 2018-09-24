@@ -1,7 +1,7 @@
 ### DBAid Database Config
 
 #### Prerequisites:
-* Compatible and tested with SQL 2005 SP4+, 2008 SP2+, 2008 R2, 2012, 2014.
+* Compatible and tested with SQL Server 2008 SP2+, 2008 R2, 2012, 2014.
 * Uses SQL default paths for database location, if they don’t exist then the database script will fail.
 * Uses model database for size and collation, review model database settings before deployment.
 * Two windows service accounts, one for “CollectorServiceAccount” the other for “CheckServiceAccount”
