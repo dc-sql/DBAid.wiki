@@ -10,5 +10,5 @@ Welcome to the DBAid wiki!
 * [collector](https://github.com/dc-sql/DBAid/wiki/collector)
 
 * Common Tasks
-  * [Setting default option for job monitoring] (https://github.com/dc-sql/DBAid/wiki/Setting-the-Default-Option-for-Job-Monitoring)
-  * [Setting logshipping alerts] (https://github.com/dc-sql/DBAid/wiki/Setting-logshipping-alerts)
+  * [Setting default option for job monitoring](https://github.com/dc-sql/DBAid/wiki/Setting-the-Default-Option-for-Job-Monitoring)
+  * [Setting logshipping alerts](https://github.com/dc-sql/DBAid/wiki/Setting-logshipping-alerts)
