@@ -1,4 +1,4 @@
-Client Installation
+# Client Installation
 
 Request an AD service account with permission to send SMTP emails. This may require a mailbox attached to the service account, or you may be able to relay emails as anonymous...
 On the server hosting the SQL Instance(s) you would like to manage/monitor, create the following folder: "C:\Datacom\"
@@ -9,10 +9,12 @@ dbaid.configg.exe
 Modify the "dbaid.collector.exe.config" file. See the configuration section for more detail.
 Deploy the DBAid database on all SQL Instances _dbaid_release_#_Create.sql. NOTE: This script requires SQLCMD mode.
 
-check_mk plugin install information to be added soon
-Client Configuration
+# check_mk Plugin Installation 
+Information to be added soon.
 
-DBAid Database Config
+# Client Configuration
+
+## DBAid Database Config
 
 SQLCMD variables
 ClientDomain, deprecated, specific to Datacom system.
