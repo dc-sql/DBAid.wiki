@@ -12,4 +12,5 @@ Welcome to the DBAid wiki!
 * Common Tasks
   * [Setting default option for job monitoring](https://github.com/dc-sql/DBAid/wiki/Setting-the-Default-Option-for-Job-Monitoring)
   * [Setting logshipping alerts](https://github.com/dc-sql/DBAid/wiki/Setting-logshipping-alerts)
+  * [Scheduled Backups](https://github.com/dc-sql/DBAid/wiki/Scheduled-Backups)
   * [Taking ad hoc backups](https://github.com/dc-sql/DBAid/wiki/Taking-Ad-Hoc-Backups)
