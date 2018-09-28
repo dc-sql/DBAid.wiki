@@ -6,25 +6,22 @@
 * dbaid.collector.exe
 * dbaid.configg.exe
 * dbaid.checkmk.exe
-* DBAid Management Database
 
 #### _dbaid_release_Create.sql
 
-The DBAid management database contains all the procedure logic. The script requires SQLCMD mode.
-DBAid Data Collector
+This script creates the DBAid management database which contains all the management procedures, monitoring logic and configuration. If you are running this script from SQL Server Management Studio, SQLCMD mode must be enabled.
 
 #### dbaid.collector.exe
 
-The DBAid Data Collector sends the log information back to the central server. The process connects to the DBAid management database where it compresses and encrypts the data returned by the procedures in the log schema, and then emails the files. 
-Config Genie Plug-In
+The DBAid Data Collector gathers information to be sent to a central server. The executable connects to the DBAid management database [as specified in the related .config file] to generate/retrieve data, compresses and encrypts the data returned, then [optionally as of 6.1] emails the files to a designated address.
 
 #### dbaid.configg.exe
 
-The Config Genie plug-in queries localhost wmi information and loads the data into the DBAid management database [dbo].[service] also outputs a markdown config file to executing directory. The executable takes command line arguments, e.g. dbaid.configg.exe -server "localhost" -db "_dbaid". For more information about arguments, execute: dbaid.configg.exe /?
+The Config Genie plug-in queries localhost wmi information and loads the data into the DBAid management database [dbo].[service] table. It also outputs a markdown config file into the directory Config Genie is called from. The executable takes command line arguments. e.g. dbaid.configg.exe -server "localhost" -db "_dbaid". For more information about arguments, execute: dbaid.configg.exe /?
 
 #### dbaid.checkmk.exe
 
-http://mathias-kettner.com/check_mk.html
+This is a plugin designed to work with Check_MK: https://mathias-kettner.com/
 
-The Check-MK plug-in connects to the DBAid management database and returns check information from stored procedures in the check and chart schemas. You can disable check or chart procedures in the dbo.procedure table. 
-Collector Deployment Scenarios
+The Check_MK plug-in connects to the DBAid management database and returns check information from stored procedures in the check and chart schemas. You can disable check or chart procedures in the dbo.procedure table. 
+
