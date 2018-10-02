@@ -2,10 +2,10 @@
 
 ### Client Deployment Files
 
-* _dbaid_release_Create.sql
-* dbaid.collector.exe
-* dbaid.configg.exe
-* dbaid.checkmk.exe
+* [_dbaid_release_Create.sql](#_dbaid_release_createsql)
+* [dbaid.collector.exe](#dbaidcollectorexe)
+* [dbaid.configg.exe](#dbaidconfiggexe)
+* [dbaid.checkmk.exe](#dbaidcheckmkexe)
 
 #### _dbaid_release_Create.sql
 
