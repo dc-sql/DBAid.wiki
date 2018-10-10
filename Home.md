@@ -1,16 +1,32 @@
 Welcome to the DBAid wiki!
 
-* [Copyright](https://github.com/dc-sql/DBAid/wiki/Copyright)
-* [Overview](https://github.com/dc-sql/DBAid/wiki/Overview)
-* [Development Guidelines](https://github.com/dc-sql/DBAid/wiki/Development-Guidelines)
-* [Installation and Configuration](https://github.com/dc-sql/DBAid/wiki/Installation-Configuration)
-* [dbaid database](https://github.com/dc-sql/DBAid/wiki/dbaid-database)
-* [checkmk](https://github.com/dc-sql/DBAid/wiki/checkmk)
-* [configg](https://github.com/dc-sql/DBAid/wiki/configg)
-* [collector](https://github.com/dc-sql/DBAid/wiki/collector)
+## [Copyright Notice](./Copyright-Notice)
 
-* Common Tasks
-  * [Setting default option for job monitoring](https://github.com/dc-sql/DBAid/wiki/Setting-the-Default-Option-for-Job-Monitoring)
-  * [Setting logshipping alerts](https://github.com/dc-sql/DBAid/wiki/Setting-logshipping-alerts)
-  * [Scheduled Backups](https://github.com/dc-sql/DBAid/wiki/Scheduled-Backups)
-  * [Taking ad hoc backups](https://github.com/dc-sql/DBAid/wiki/Taking-Ad-Hoc-Backups)
+## [Development Guidelines](./Development-Guidelines)
+* [Windows Development Tools](./Development-Guidelines#windows-development-tools)
+* [General Tips](./Development-Guidelines#general-tips)
+* [Database Conventions](./Development-Guidelines#database-conventions)
+
+## [Architecture](./Architecture)
+[Components:](./Architecture#components)
+* [Database](./Architecture#database)
+* [Collector](./Architecture#collector)
+* [Config Genie](./Architecture#config-genie)
+* [Check_MK](./Architecture#check_mk)
+* [Extractor](./Architecture#extractor)
+* [Deprecated Components](./Architecture#deprecated-components)
+
+## [Installation](./Installation)
+* [Prerequisites](./Installation#prerequisites)
+* [Generate Key Pair](./Installation#generate-key-pair)
+* [Deploy DBAid Database](./Installation#deploy-dbaid-database)
+* [Deploy Config Genie](./Installation#deploy-config-genie)
+* [Deploy Collector](./Installation#deploy-collector)
+* [Deploy Check_MK](./Installation#deploy-check_mk)
+
+## [Appendix](./Appendix)
+* [Testing Check_MK](./Appendix#testing-check_mk)
+* [Altering Default Parameters](./Appendix#altering-default-parameters)
+* [DBAid Version Information](./Appendix#dbaid-version-information)
+* [Ad Hoc Backups](./Appendix#ad-hoc-backups)
+
