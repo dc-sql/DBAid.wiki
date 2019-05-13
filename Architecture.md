@@ -39,6 +39,8 @@ The DBAid Config Genie application queries localhost wmi information and loads t
 -emailssl = "false"
 -emailignoresslerror = "false"
 -emailanonymous = "true"
+-connectionTimeout = 60
+-commandTimeout = 30
 ```
 
 To generate files only:
