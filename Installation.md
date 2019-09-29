@@ -174,6 +174,7 @@ If using Nagios solution for monitoring, and maintenance or full backups have no
 
 # Deploy Collector
 Collector can be run on each server or from a centralised [management] server. The latter is preferred as it is easier to manage, especially where servers with multiple SQL instances and/or clusters are concerned.
+Connection strings use standard SqlConnection.ConnectionString properties. See https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection.connectionstring?view=netframework-4.8 for additional properties that can be set (e.g. Connect Timeout).
 NB – the configuration file used by Collector is version-specific. You may not be able to use a configuration file from one version of the .exe with a different version of the .exe. Watch out when upgrading!
 
 
