@@ -176,9 +176,9 @@ If using Nagios solution for monitoring, and maintenance or full backups have no
 Collector can be run on each server or from a centralised [management] server. The latter is preferred as it is easier to manage, especially where servers with multiple SQL instances and/or clusters are concerned.
 Connection strings use standard SqlConnection.ConnectionString properties. See https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection.connectionstring?view=netframework-4.8 for additional properties that can be set (e.g. Connect Timeout).
 
-**NB **– the configuration file used by Collector is version-specific. You may not be able to use a configuration file from one version of the .exe with a different version of the .exe. Watch out when upgrading!
+**NB** – the configuration file used by Collector is version-specific. You may not be able to use a configuration file from one version of the .exe with a different version of the .exe. Watch out when upgrading!
 
-**NB **- in order for some data to be successfully generated/exported by Collector (e.g. capacity), you must run dbaid.configg.exe first (preferably scheduled to run daily or weekly). This populates the dbo.service table with information from WMI that is queried by some Collector procedures.
+**NB** - in order for some data to be successfully generated/exported by Collector (e.g. capacity), you must run dbaid.configg.exe first (preferably scheduled to run daily or weekly). This populates the dbo.service table with information from WMI that is queried by some Collector procedures.
 
 ## Parameters
 The following parameters are held in the `dbaid.collector.config` file (among others - these are of particular note). This file needs to be in the same folder as `dbaid.collector.exe` (default `C:\DBAid`).
