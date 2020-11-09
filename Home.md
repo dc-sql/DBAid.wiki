@@ -29,4 +29,5 @@ Welcome to the DBAid wiki!
 * [Altering Default Parameters](./Appendix#altering-default-parameters)
 * [DBAid Version Information](./Appendix#dbaid-version-information)
 * [Ad Hoc Backups](./Appendix#ad-hoc-backups)
+* [Licensing](./Appendix#licensing)
 
