@@ -1,8 +1,11 @@
 [Home](./Home)
 
 # Prerequisites
-* The DBAid collector and Config Genie applications require a minimum of .NET 2.0. 
-* The DBAid database has been tested with SQL Server 2008 SP2+, 2008 R2, 2012, 2014, 2016.
+* The DBAid collector and Config Genie applications require a minimum of .NET 4.8. 
+* The DBAid Checkmk plugin
+   * If using the executable, requires .NET 4.8. 
+   * If using PowerShell script, requires the SqlServer PowerShell module, which in turn requires PowerShell 5 or higher.
+* The DBAid database has been tested with SQL Server 2016 and 2019. Older versions (pre 6.4.0) have been tested against SQL 2008 - 2019.
 * Monitored servers require access to an SMTP server if DBAid collector is configured to email generated files.
 * A [central] database to store public/private key pairs for DBAid collector.
 * Ability to generate and store public/private keys using the `generate_rsa_key()` function.
@@ -149,10 +152,11 @@ The name of the database created to hold the monitoring objects. This solution h
 
 ## New SQL Agent Jobs
 If the script has completed successfully there will be new jobs created and disabled:
-* SQL Maintenance jobs [(Ola hallengren solution)](https://ola.hallengren.com/), review documentation on site for configuration and parameters
+* SQL Maintenance jobs [(Ola Hallengren solution)](https://ola.hallengren.com/), review documentation on site for configuration and parameters
    * _dbaid_backup_system_full
    * _dbaid_backup_user_full
    * _dbaid_backup_user_tran
+   * _dbaid_cycle_ERRORLOG
    * _dbaid_index_optimise_system
    * _dbaid_index_optimise_user
    * _dbaid_integrity_check_system
