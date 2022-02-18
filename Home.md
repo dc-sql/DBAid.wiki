@@ -30,5 +30,5 @@ Welcome to the DBAid wiki!
 * [DBAid Version Information](./Appendix#dbaid-version-information)
 * [Ad Hoc Backups](./Appendix#ad-hoc-backups)
 * [Licensing](./Appendix#licensing)
-   * [DBAid](./Appendix##dbaid)
+   * [DBAid](./Appendix#dbaid)
 
