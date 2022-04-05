@@ -1,21 +1,21 @@
 [Home](./Home)
 
-# Testing Check_MK
-You can test the Check_MK plugin by manually running the PowerShell script `dbiad-checkmk.ps1` or the `dbaid.checkmk.exe` program in a PowerShell window. It should return text output without error messages.
+# Testing Checkmk
+You can test the Checkmk plugin by manually running the PowerShell script `dbaid-checkmk.ps1` or the VB script `dbaid-checkmk.vbs` in a PowerShell window. It should return text output without error messages.
 
-Alternatively, you can test all Check_MK output by running `check_mk_agent.exe test` in a PowerShell window.
+Alternatively, you can test all Checkmk output by running `check_mk_agent.exe test` in a PowerShell window.
 
-Testing manually will use *your* credentials, not the credentials of the Checkmk Agent service. Bear that in mind if any issues could be permissions-related.
+Testing manually will use *your* credentials, not the credentials of the Checkmk Agent service. Bear that in mind as some issues could be permissions-related.
 
-The Check_MK service in Nagios collects all information from the Windows server and distributes it out to the other configured checks. If active checks for the Check_MK service are disabled (i.e. set to passive), the mssql_* checks (among others) will not receive updates. The mssql_* checks are set to be passive (as they receive information from Check_MK, not gathering it directly themselves), and any attempt to change them to active will result in an error and being automatically reset to passive.
+Checkmk collects all information from the Windows server (via Checkmk Agent) and distributes it out to the other configured checks. If active checks for the Checkmk service are disabled (i.e. set to passive), the mssql_* checks (among others) will not receive updates. The mssql_* checks are set to be passive (as they receive information from Checkmk, not gathering it directly themselves), and any attempt to change them to active will result in an error and being automatically reset to passive.
 
 This:
 
-[[/images/checkmk-testing-01.png|Check_MK in Thruk]]
+[[/images/checkmk-testing-01.png|Checkmk in Thruk]]
 
 Should be configured like:
 
-[[/images/checkmk-testing-01.png|Check_MK in Thruk]]
+[[/images/checkmk-testing-01.png|Checkmk in Thruk]]
 
 # DBAid Version Information
 To find the versions of DBAid that have been installed, you can query the `[dbo].[version]` table in the `_dbaid` database. It will show the version, the login name used to deploy it, and the date it was deployed.
@@ -27,7 +27,7 @@ By default the backup jobs backup to the folder that is configured for the SQL S
 
 Also consider:
 - use of the @CopyOnly parameter
-- available disk space and the impact on regular backups (i.e. will the next scheudled full backup fail because your ad hoc backup has consumed the expected available space?)
+- available disk space and the impact on regular backups (i.e., will the next scheduled full backup fail because your ad hoc backup has consumed the expected available space?)
 - purging of old backups: the backup command will [only] purge files from the folder specified in the @Directory parameter (instance default folder if not explicitly specified).
 
 For more information on parameters, see [Ola Hallengren solution website.](https://ola.hallengren.com/)

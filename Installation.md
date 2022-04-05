@@ -1,21 +1,21 @@
 [Home](./Home)
 
 # Prerequisites
-* The DBAid collector and Config Genie applications require a minimum of .NET 4.8. 
+* The DBAid Collector and Config Genie applications require a minimum of .NET 4.8. 
 * The DBAid Checkmk plugin
-   * If using the executable, requires .NET 4.8. 
-   * If using PowerShell script, requires the SqlServer PowerShell module, which in turn requires PowerShell 5 or higher.
+   * If using PowerShell script, requires PowerShell 4 or higher.
+   * If using VB script, no 
 * The DBAid database has been tested with SQL Server 2016 and 2019. Older versions (pre 6.4.0) have been tested against SQL 2008 - 2019.
-* Monitored servers require access to an SMTP server if DBAid collector is configured to email generated files.
-* A [central] database to store public/private key pairs for DBAid collector.
+* Monitored servers require access to an SMTP server if DBAid Collector is configured to email generated files.
+* A [central] database to store public/private key pairs for DBAid Collector.
 * Ability to generate and store public/private keys using the `generate_rsa_key()` function.
 
 # Generate Key Pair
-You will need a SQL Server to generate the private/public key pair used for encrypting DBAid collector files. This would usually be the centralised repository for files sent by the DBAid collector, optionally to be loaded into a database for reporting purposes. Even if the files aren't loaded into a database, you will need a database to store the key pairs for the DBAid extractor to access in order to decrypt the files sent by DBAid collector.
+You will need a SQL Server to generate the private/public key pair used for encrypting DBAid Collector files. This would usually be the centralised repository for files sent by the DBAid Collector, optionally to be loaded into a database for reporting purposes. Even if the files aren't loaded into a database, you will need a database to store the key pairs for the DBAid Extractor to access in order to decrypt the files sent by DBAid Collector.
 
-Ensure the SQL Server service account can access the `DBAId-build_6.1.0\Server\dbaid.keygen.dll` file. 
+Ensure the SQL Server service account can access the `DBAid-build_6.x.x\Server\dbaid.keygen.dll` file. 
 
-Create a database and table therein to store the key pairs. You will also need a procedure for the DBAid extractor program to retrieve the private key needed to decrypt files sent through.
+Create a database and table therein to store the key pairs. You will also need a procedure for the DBAid Extractor program to retrieve the private key needed to decrypt files sent through.
 
 The example below creates a database called Collector and has a table to hold client information and a table to hold server information. Keys are stored in the client table. Each client can have multiple servers associated with them,
 
@@ -130,10 +130,10 @@ Set this to the Windows domain or workgroup the SQL Server resides in.
 The Windows account for use by the DBAid Collector application, recommended to be a domain account, preferably different from the CheckServiceAccount. Required to be a domain account if using a [centralised collector](./Architecture#centralised) (i.e. running from a management server that connects to all managed SQL Servers) or running on a machine that has multiple SQL Server instances installed (assuming all are to have collector gathering information for them).
 
 `:setvar CheckServiceAccount "NT AUTHORITY\SYSTEM"`
-The Windows account for the Check_MK plugin, recommended to be a domain account, preferably different from the CollectorServiceAccount. If Check_MK is already installed, use the service account for the Check_MK_Agent service. If you change the service account for the Check_MK_Agent service, it will have to be configured correctly so Windows monitoring is not affected. The service is often configured to use "NT AUTHORITY\SYSTEM" and is usually easier to leave it as such. If you do use a service account, it needs to be in the "Performance Monitor Users" local Windows group at a minimum.
+The Windows account for the Checkmk plugin, recommended to be a domain account, preferably different from the CollectorServiceAccount. If Checkmk is already installed, use the service account for the Checkmk_Agent service. If you change the service account for the Checkmk_Agent service, it will have to be configured correctly so Windows monitoring is not affected. The service is often configured to use "NT AUTHORITY\SYSTEM" and is usually easier to leave it as such. If you do use a service account, it needs to be in the "Performance Monitor Users" local Windows group at a minimum.
 
 `:setvar PublicKey "Generate public key using CLR project dbaid.keygen"`
-This key is used by the DBAid collector application to encrypt the generated files. 
+This key is used by the DBAid Collector application to encrypt the generated files. 
 
 `:setvar ServiceLoadExe "C:\Datacom\dbaid.configg.exe"`
 The location for the Config-Genie application (`dbaid.configg.exe`). This path is added to a SQL job `_dbaid_config_genie` which can be modified later if required. The default path is `C:\Datacom\dbaid.configg.exe`.
@@ -142,7 +142,7 @@ The location for the Config-Genie application (`dbaid.configg.exe`). This path i
 The version of DBAid being deployed. This variable should *not* be updated. It is logged to the database extended properties and the version table.
 
 `:setvar DatabaseName "_dbaid"`
-The name of the database created to hold the monitoring objects. This solution has not been thoroughly tested under a different database name.
+The name of the database created to hold the monitoring objects. This variable should *not* be updated. This solution has not been tested under a different database name.
 
 ## Other Considerations
 * Ensure default paths have been set for database data & log file locations on the SQL Server to be monitored. If they are not set, this script will fail.
@@ -164,10 +164,10 @@ If the script has completed successfully there will be new jobs created and disa
    * _dbaid_maintenance_history (removes maintenance msdb and log history. This job should be enabled if any of the other _dbaid jobs are enabled.)
 * Config-Genie (as-built documentation) creates a markdown formatted file on local file system.
    * _dbaid_config_genie
-* Capacity Logging captures drive free space and database file space used.
+* Capacity Logging captures drive free space and database file space used to the local `_dbaid` database.
    * _dbaid_log_capacity
 
-If using Nagios solution for monitoring, and maintenance or full backups have not been done on any other databases, it may pay to disable monitoring of them until configuration can be completed. This can either be done by placing the server in downtime in Nagios or by adjusting parameter values in the `_dbaid..config_database` table.
+If using Checkmk solution for monitoring, and maintenance or full backups have not been done on any other databases, it may pay to disable monitoring of them until configuration can be completed. This can either be done by placing the server in downtime in Checkmk or by adjusting parameter values in the `_dbaid..config_database` table.
 
 # Deploy Config Genie
 1. Copy `dbaid.configg.exe` to the location set in your _dbaid deployment (default `C:\Datacom\dbaid.configg.exe`). You may need to grant the SQL Server Agent account modify rights to the folder.
@@ -177,25 +177,25 @@ If using Nagios solution for monitoring, and maintenance or full backups have no
    -EmailSmtp "[secure mail relay]" -EmailTo "config-genie@monitor" -EmailFrom "DBAidconfig@customer.email.domain" -EmailSubject "SQL DBAid Config-Genie"
 
 # Deploy Collector
-Collector can be run on each server or from a centralised [management] server. The latter is preferred as it is easier to manage, especially where servers with multiple SQL instances and/or clusters are concerned.
+DBAid Collector can be run on each server or from a centralised [management] server. The latter is preferred as it is easier to manage, especially where servers with multiple SQL instances and/or clusters are concerned.
 Connection strings use standard SqlConnection.ConnectionString properties. See https://docs.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection.connectionstring?view=netframework-4.8 for additional properties that can be set (e.g. Connect Timeout).
 
-**NB** – the configuration file used by Collector is version-specific. You may not be able to use a configuration file from one version of the .exe with a different version of the .exe. Watch out when upgrading!
+**NB** – the configuration file used by DBAid Collector is version-specific. You may not be able to use a configuration file from one version of the .exe with a different version of the .exe. Watch out when upgrading!
 
-**NB** - in order for some data to be successfully generated/exported by Collector (e.g. capacity), you must run dbaid.configg.exe first (preferably scheduled to run daily or weekly). This populates the dbo.service table with information from WMI that is queried by some Collector procedures.
+**NB** - in order for some data to be successfully generated/exported by DBAid Collector (e.g. capacity), you must run dbaid.configg.exe first (preferably scheduled to run daily or weekly). This populates the `dbo.service` table with information from WMI that is queried by some DBAid Collector procedures.
 
 ## Parameters
 The following parameters are held in the `dbaid.collector.config` file (among others - these are of particular note). This file needs to be in the same folder as `dbaid.collector.exe` (default `C:\DBAid`).
 
-`<add key="WorkingDirectory" value="C:\DBAid\DBAid-Collection" />` This is the [default] folder used for creating files from collected/extracted data. If DBAid collector is not stored in the default `C:\DBAid` folder, update this value accordingly.
+`<add key="WorkingDirectory" value="C:\DBAid\DBAid-Collection" />` This is the [default] folder used for creating files from collected/extracted data. If DBAid Collector is not stored in the default `C:\DBAid` folder, update this value accordingly.
 
 `<add key="ProcessedFileRetentionDays" value="5"/>` The number of days to retain "processed" files (i.e. generated files that have been emailed). If using a [centralised server](./Architecture#centralised), ensure there is enough disk space to cater for the number of servers to be managed.
 
-`<add key="EmailEnable" value="true" />` Set this value to "false" if you want DBAid collector to generate files but not email them anywhere.
+`<add key="EmailEnable" value="true" />` Set this value to "false" if you want DBAid Collector to generate files but not email them anywhere.
 
 `<add key="EmailSmtp" value="smtp.domain.co.nz" />` This value should be set to the server used to send email.
 
-`<add key="EmailTo" value="email.address@domain.co.nz" />` The email address to send DBAid collector files to.
+`<add key="EmailTo" value="email.address@domain.co.nz" />` The email address to send DBAid Collector files to.
 
 `<add key="EmailFrom" value="email.address@domain.co.nz" />` If spoofing address is disallowed, this will need to be the service account mailbox address.
 
@@ -208,13 +208,13 @@ The following parameters are held in the `dbaid.collector.config` file (among ot
 `<add key="EmailIgnoreSslError" value="false" />` Ignore any SSL errors encountered (if SSL is enabled).
 
 ## Centralised Deployment
-These steps cover deploying Collector to a central server. To deploy on each server, see [Distributed Deployment](#distributed_deployment) section below.
+These steps cover deploying DBAid Collector to a central server. To deploy on each server, see [Distributed Deployment](#distributed_deployment) section below.
 
-1. Create a dedicated AD account for the Collector application to use to connect to managed SQL Servers. This account is given a SQL login and granted rights on each SQL Server instance as part of the _dbaid database deployment.
+1. Create a dedicated AD account for the DBAid Collector application to use to connect to managed SQL Servers. This account is given a SQL login and granted rights on each SQL Server instance as part of the _dbaid database deployment.
 2. Ensure the centralised server can connect to all SQL Servers to be managed on the TCP port the SQL Server is listening on.
 3. First time installation only: copy `dbaid.collector.exe` and `dbaid.collector.exe.config` to their own folder (default `C:\DBAid`).
 4. First time installation only: create subdirectory `DBAid-Collection` in the same folder. This should be the same as what is specified in the `dbaid.collector.exe.config` file.
-5. First time installation only: ensure AD account used by the collector application has modify rights to the folders created above.
+5. First time installation only: ensure AD account used by the DBAid Collector application has modify rights to the folders created above.
 6. Edit the `dbaid.collector.exe.config` file. For each SQL Server instance to be managed, add a connection string. If SQL Browser is not running, you may have to use the port option if SQL Server is not listening on the default port. Example:
 ```
    <connectionStrings>
@@ -230,17 +230,17 @@ These steps cover deploying Collector to a central server. To deploy on each ser
 ```
 8. Create a task in Windows Task Scheduler to run the `dbaid.collector.exe` application. 
     * Schedule for sometime between 6-7am.
-    * Configure the task to run under the AD account created for the DBAid collector application to use.
+    * Configure the task to run under the AD account created for the DBAid Collector application to use.
 9. Run the scheduled task and confirm that email arrives in the designated mailbox. NB – if adding a new server to a large list, it may pay to wait until the regular scheduled run or back up the existing config file and create a temporary one containing just the new server(s) for testing purposes.
 
 ## Distributed Deployment
-These steps cover deploying DBAid collector to each SQL Server to be managed. To use a management server, see [Centralised Deployment](#centralised_deployment) section above.
+These steps cover deploying DBAid Collector to each SQL Server to be managed. To use a management server, see [Centralised Deployment](#centralised_deployment) section above.
 
-1. Optionally create a dedicated AD account for DBAid collector to use to connect to managed SQL Servers. This account is given a SQL login and granted rights on each SQL Server instance as part of the _dbaid database deployment.
+1. Optionally create a dedicated AD account for DBAid Collector to use to connect to managed SQL Servers. This account is given a SQL login and granted rights on each SQL Server instance as part of the _dbaid database deployment.
 2. Copy `dbaid.collector.exe` and `dbaid.collector.exe.config` to their own folder (default `C:\DBAid`).
 3. Create subdirectory `DBAid-Collection` in the same folder.
-4. Ensure account used by the Collector application (SQL Server Agent if running as SQL Server Agent job) has modify rights to the folders created above.
-5. Edit the “dbaid.collector.exe.config” file. For each SQL Server instance to be managed, add a connection string. For example:
+4. Ensure account used by the DBAid Collector application (SQL Server Agent if running as SQL Server Agent job) has modify rights to the folders created above.
+5. Edit the `dbaid.collector.exe.config` file. For each SQL Server instance to be managed, add a connection string. For example:
 ```
     <connectionStrings>
       <clear />
@@ -254,34 +254,39 @@ These steps cover deploying DBAid collector to each SQL Server to be managed. To
 ```
 7. Create a scheduled task to run the `dbaid.collector.exe` application. This could be a SQL Server Agent job (suitable for a single-instance server) or a Windows Task Scheduler task (better if there are multiple instances – also easily allows use of a dedicated service account so SQL Agent service account on one instance doesn’t require rights on other SQL Server instances).
       * Schedule for sometime between 6-7am.
-      * If using Windows Task Scheduler, configure the task to run as the AD account created for the DBAid collector application.
+      * If using Windows Task Scheduler, configure the task to run as the AD account created for the DBAid Collector application.
 8. Run the scheduled task and confirm that email arrives in the designated mailbox. 
 
-# Deploy Check_MK
-It is expected that the base Check_MK service has been installed. This consists of application files in the `C:\Program Files (x86)\check_mk` folder and a Windows service `Check_MK_Agent`.
-It is recommended to have the server in downtime in Nagios to prevent unwanted alerts/tickets being generated while configuring monitoring.
-It is assumed that the Check_MK agent installed is 1.2.6p 15 or higher.
-See also [Testing Check_MK](./Appendix#testing-check_mk)
+# Deploy Checkmk
+It is expected that the base Checkmk service has been installed. This consists of application files in the `C:\Program Files (x86)\check_mk` folder and a Windows service `Checkmk_Agent`.
+It is recommended to have the server in downtime in Checkmk to prevent unwanted alerts/tickets being generated while configuring monitoring.
+It is assumed that the Checkmk agent installed is 1.2.6p 15 or higher.
+See also [Testing Checkmk](./Appendix#testing-check_mk)
 
-## Install Check_MK Plugin
-1. Edit the `dbaid.checkmk.exe.config` file. For each SQL Server instance to be monitored, add a connection string. For a default instance, the name is MSSQLSERVER. For a named instance, use the instance name. You may also need to specify a port number if the SQL Browser service is not running. For example:
-```
-  <connectionStrings>
-    <clear />
-    <add name="MSSQLSERVER" connectionString="Server=Hostname;Database=_dbaid;Trusted_Connection=True;Application Name=Check_MK;" />
-    <add name="INST1" connectionString="Server=Hostname\INST1;Database=_dbaid;Trusted_Connection=True;Application Name=Check_MK;" />
-    <add name="INST2" connectionString="Server=Hostname\INST2,49999;Database=_dbaid;Trusted_Connection=True;Application Name=Check_MK;" />
-  </connectionStrings>
-```
-2. Copy `dbaid.checkmk.exe` and `dbaid.checkmk.exe.config` to the `C:\Program Files (x86)\check_mk\local` folder.
-3. Restart the Check_MK_Agent service (optional - should not be required).
+## Install Checkmk Plugin
+1. Edit the `dbaid-checkmk.ps1` or `dbaid-checkmk.vbs` file (depending on if you choose to use the PowerShell or VB Script plugin; choose *one*). For each SQL Server instance to be monitored, add a connection string. For a default instance, the name is MSSQLSERVER. For a named instance, use the instance name. For example:
 
-## Update Nagios Configuration
-Depending on your rights in Nagios, it is possible to refresh the server configuration yourself to activate the mssql_* objects (). Use the steps below. 
+PowerShell:
+```
+[string[]]$SqlServer = @("Server1", "Server1\Instance1", "Server1,1435")
+```
+
+VBScript:
+```
+v_SQLInstances = Array("Server1", "Server1\Instance1", "Server1,1435")
+```
+
+This plugin is intended to be used to check local instances only, and connections will be made via Shared Memory protocol. If you specify a TCP port in the connection string, a TCP connection will be created instead.
+
+2. Copy `dbaid-checkmk.ps1` or `dbaid-checkmk.vbs` to the `C:\ProgramData\checkmk\agent\local` (Checkmk agent 1.6 or newer) or `C:\Program Files (x86)\check_mk\local` folder.
+3. Restart the Checkmk_Agent service (optional - should not be required).
+
+## Update Checkmk Configuration
+Depending on your rights in Checkmk, it is possible to refresh the server configuration yourself to activate the mssql_* objects. Use the steps below. 
 
 NB – some screens may not be exactly the same but should be similar enough.
 
-Failing that, ask your friendly Nagios administration team to do it for you.
+Failing that, ask your friendly Checkmk administration team to do it for you.
 
 Assuming you are using Thruk and WATO:
 
@@ -301,7 +306,7 @@ Assuming you are using Thruk and WATO:
 
    [[/images/checkmk-config-04.png|WATO Host Edit]]
 
-5. You will see (possibly among other things) a list of mssql_* services listed as "Available (missing)". This means Nagios has detected services to be monitored (because we added the Check_MK plugin) but they still need to be activated for alerting etc. to start. Click on the "Activate missing" button. NB - you may want to resolve any issues detected before activating, to prevent alerts being generated.
+5. You will see (possibly among other things) a list of mssql_* services listed as "Available (missing)". This means Nagios has detected services to be monitored (because we added the Checkmk plugin) but they still need to be activated for alerting etc. to start. Click on the "Activate missing" button. NB - you may want to resolve any issues detected before activating, to prevent alerts being generated.
 
    [[/images/checkmk-config-05.png|WATO Host Activate Missing]]
  

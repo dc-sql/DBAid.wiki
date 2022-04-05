@@ -6,26 +6,24 @@
 The `_dbaid` DBAid management database contains:
 
 * Stored procedures used by other DBAid components.
-* Stored procedures used by maintenance jobs (e.g. backups, integrity checks).
-* Utility procedures (e.g. sp_whoisactive).
+* Stored procedures used by maintenance jobs (e.g., backups, integrity checks).
+* Utility procedures (e.g., sp_whoisactive).
 * Tables containing configuration and override data (e.g. monitoring warning/critical thresholds).
 
 ## Checkmk Plugin
 This is a PowerShell script or executable designed to work as a plugin to tribe29's [Checkmk.](https://checkmk.com/)
 
-On each monitored machine, a Checkmk agent is installed. Every minute (default, can be customised) a Nagios monitoring server or Nagios proxy server connects to the Checkmk agent on TCP 6556 (default) and runs the default Checkmk checks plus any plugins found.
+On each monitored machine, a Checkmk agent is installed. Every minute (default, can be customised) a Checkmk monitoring server or Checkmk proxy server connects to the Checkmk agent on TCP 6556 (default) and runs the default Checkmk checks plus any plugins found.
 
 [[/images/checkmk-with-nagios.png|Checkmk On Site]]
 
 [[/images/checkmk-with-nagios-proxy.png|Checkmk External Site]]
 
-For further information regarding configuration of [Nagios](https://www.nagios.org/) or [Checkmk](https://checkmk.com/), see their respective documentation.
+For further information regarding configuration of [Checkmk](https://checkmk.com/), see their documentation.
 
-The Checkmk PowerShell script `dbaid-checkmk.ps1` connects to the local DBAid management database and returns check information by executing stored procedures in the `checkmk` schema.
+The Checkmk PowerShell script `dbaid-checkmk.ps1` and VB script `dbaid-checkmk.vbs` connect to the local DBAid management database and returns check information by executing stored procedures in the `checkmk` schema. Use only one of these scripts; PowerShell is the preferred choice, the VB script provided for older machines.
 
-Alternatively, you can use the `dbaid.checkmk.exe` file with its configuration file `dbaid.checkmk.exe.config` to achieve the same purpose. **NB - some antivirus software may detect this executable as a virus. Future releases of DBAid will no longer contain this executable, so it should be considered deprecated.**
-
-Testing has covered 1-n instances on a Windows host or cluster. It may be possible to run the Checkmk plugin within a container; that will require a custom image with all required components added (PowerShell, SqlServer PowerShell module, Checkmk agent).
+Testing has covered 1-n instances on a Windows host or cluster. It may be possible to run the Checkmk plugin within a container; that will require a custom image with all required components added (PowerShell, .NET, Checkmk agent).
 
 ### Parameters for Monitoring
 The Checkmk plugin gets its monitoring parameters from tables in the local DBAid management database. Default values are populated from the `[dbo].[static_parameters]` table.
@@ -35,7 +33,7 @@ These tables are checked by the related stored procedures called by the DBAid Ch
 #### Default Parameters
 The default parameters for monitoring are in the `[dbo].[static_parameters]` in the `_dbaid` database. Certain columns in the configuration tables are populated when the Checkmk agent is polled, via stored procedure `[maintenance].[check_config]`. For new items added (e.g., a new database is detected), default monitoring values are retreived from `[dbo].[static_parameters]`. 
 
-If you wish new all new jobs and databases to inherit custom default settings, you can change the following items:
+If you wish new all new jobs and databases to inherit custom default settings, you can change the following items in the `[dbo].[static_parameters]` table:
 
 | name | value | description |
 | :---- | -----: | :----------- |
@@ -52,23 +50,6 @@ If you wish new all new jobs and databases to inherit custom default settings, y
 | DEFAULT_CHECKDB_STATE | WARNING | Default monitoring checkdb state change alert|
 | DEFAULT_BACKUP_STATE | WARNING | Default monitoring backup state change alert|
 
-In order to change these items, database triggers will need to be disabled first. Once changes are made, the triggers should be enabled again.
-
-```
-USE [_dbaid];
-GO
-
-DISABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;
-DISABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];
-
-UPDATE [_dbaid].[dbo].[static_parameters]
-SET [value] = 0
-WHERE name = 'DEFAULT_JOB_ENABLED';
-
-ENABLE TRIGGER [trg_stop_staticparameter_change] ON [dbo].[static_parameters];
-ENABLE TRIGGER [trg_stop_ddl_modification] ON DATABASE;
-``` 
-
 #### `[dbo].[config_alwayson]`
 There is an entry in this table for each Always On availability group on the server. This monitors the state of the group and any change in role (e.g. when failover occurs & primary becomes secondary and vice versa). 
 
@@ -83,7 +64,7 @@ There is an entry in this table for each Always On availability group on the ser
 | ag_role_is_enabled | Y | Turns role monitoring on or off for the availability group. |
 | ag_role_change_datetime | N | Automatically populated via trigger when `[ag_role]` is updated. |
 
-The monitoring of availability group roles was done in order to bring attention to an AlwaysOn failover event occurring (to prompt further investigation; in an HA/automatic failover configuration, this may not be a desirable monitor to have enabled; then again, how often are failovers occurring?).
+The monitoring of availability group roles was done in order to bring attention to an availability group failover event occurring (to prompt further investigation where failover was unexpected; in an HA/automatic failover configuration, this may not be a desirable monitor to have enabled; then again, how often are failovers occurring?).
 
 #### `[dbo].[config_database]`
 This table is used to monitor database capacity, mirroring role, backups, and integrity checks. The list of databases is automatically refreshed when the Checkmk agent runs, (via call to stored procedure `[maintenance].[check_config]`), with default values being pulled from the `[dbo].[static_parameters]` table.
@@ -94,7 +75,7 @@ This table is used to monitor database capacity, mirroring role, backups, and in
 | db_name | N | Automatically populated from `sys.databases` when Checkmk agent runs, (via call to stored procedure `[maintenance].[check_config]`). |
 | capacity_warning_percent_free | Y | If percent database space free space falls below this value, an alert is raised (WARNING by default). Set to 101 to disable this check. |
 | capacity_critical_percent_free | Y | If percent database space free space falls below this value, an alert is raised (CRITICAL by default). Set to 101 to disable this check. |
-| mirroring_role | Y | The expected mirroring role for this partner (PRINCIPAL or MIRROR). An alert is raised if this value does not match what is in `[sys].[database_mirroring]`. |
+| mirroring_role | Y | The expected mirroring role for this partner (PRINCIPAL or MIRROR). An alert is raised if this value does not match what is in `[sys].[database_mirroring]`. This value is NULL if database mirroring is not configured. |
 | backup_frequency_hours | Y | If the number of hours since the last full or differential backup exceeds this value, an alert is raised. Set to 0 to disable this check. |
 | backup_state_alert | Y | The alert criticality for missed backup(s). |
 | checkdb_frequency_hours| Y | If the number of hours since the last DBCC CHECKDB exceeds this value, an alert is raised. Set to 0 to disable this check. |
@@ -118,12 +99,12 @@ This table holds configuration information for monitoring login failures. There 
 | column_name | user-configurable | comment |
 | :---- | :----: | :---- |
 | name | Y | Login name to monitor for login failures. The value '_dbaid_default' covers total number of login failures for the instance. |
-| failed_login_threshold | Y | The number of login failures within the specified monitoring period before an alert is generated. Default value is 10. |
-| monitoring_period_minutes | Y | The last xxxx minutes in which to check for login failures. Default value is 15. |
-| login_failure_alert | Y | The alert criticality for a tripped login failure threshold. Default is WARNING. |
+| failed_login_threshold | Y | The number of login failures within the specified monitoring period before an alert is generated. Default value is 10 (via column constraint). |
+| monitoring_period_minutes | Y | The last xxxx minutes in which to check for login failures. Default value is 15  (via column constraint). |
+| login_failure_alert | Y | The alert criticality for a tripped login failure threshold. Default is WARNING (via column constraint). |
 
 #### `[dbo].[config_perfcounter]`
-This table determines which performance monitor counters exposed by the `sys.dm_os_performance_counters` dynamic management view are monitored and have values passed to Nagios under the mssql_perfcounter_[SQL instance] monitor.
+This table determines which performance monitor counters exposed by the `sys.dm_os_performance_counters` dynamic management view are monitored and have values passed to Checkmk under the mssql_perfcounter_[SQL instance] monitor.
 
 Some common counters are populated at time of DBAid deployment. You can add/remove any and all data in this table. When adding data, ensure all names are valid.
 
@@ -143,25 +124,25 @@ Charts are available for each counter:
 
 
 ## Collector
-The DBAid collector gathers information to be [optionally] sent to a central server (e.g. failed job information, information from SQL Server ERROROLOG, instance configuration, capacity data). The executable connects to the DBAid management database for one or more SQL Server instances [as specified in the related .config file] to generate/retrieve data, compress and encrypt the data returned, then [optionally as of 6.1] email the files to a designated address.
+DBAid Collector gathers information to be [optionally] sent to a central server (e.g., failed job information, information from SQL Server ERROROLOG, instance configuration, capacity data). The executable connects to the DBAid management database for one or more SQL Server instances [as specified in the related .config file] to generate/retrieve data, compress and encrypt the data returned, then [optionally as of 6.1] email the files to a designated address.
 
-This component is not required if you are only intending to monitor with Checkmk/Nagios.
+This component is not required if you are only intending to monitor with Checkmk.
 
 ### Deployment Options
-The DBAid collector is deployed to client environments in one of two ways (or a combination of both, depending on environment/networking):
+DBAid Collector is deployed to client environments in one of two ways (or a combination of both, depending on environment/networking):
 
 #### Distributed
-In this configuration, each SQL Server runs a copy of the DBAid collector application. Each instance of the collector will need to be able to connect to a [secure] mail relay server (assuming option to email is enabled). The configuration file for DBAid collector will have the connection strings for one or more SQL Server instances running on the local machine.
+In this configuration, each SQL Server runs a copy of the DBAid Collector application. Each instance of DBAid Collector will need to be able to connect to a [secure] mail relay server (assuming the option to email is enabled). The configuration file for DBAid Collector will have the connection strings for one or more SQL Server instances running on the local machine.
 
 [[/images/collector-distributed.png|Distributed Collector Diagram]]
 
 #### Centralised
-In this configuration, you run the DBAid collector application from a single machine that has access to all the SQL Server machines to be monitored (via whatever port SQL Server is listening on) and will need to be able to connect to a [secure] mail relay server (assuming option to email is enabled). The configuration file for DBAid collector will have the connection strings for all the SQL Server instances running on remote machines.
+In this configuration, you run the DBAid Collector application from a single machine that has access to all the SQL Server machines to be monitored (via whatever port SQL Server is listening on) and will need to be able to connect to a [secure] mail relay server (assuming the option to email is enabled). The configuration file for DBAid Collector will have the connection strings for all the SQL Server instances running on remote machines.
 
 [[/images/collector-centralised.png|Centralised Collector Diagram]]
 
 ## Config Genie
-The DBAid Config Genie application queries localhost wmi information and loads the data into the DBAid management database `[dbo].[service]` table. It also outputs a markdown config file into the directory Config Genie is called from. The executable takes command line arguments. e.g. `dbaid.configg.exe -server "localhost" -db "_dbaid"`. The list of valid switches is:
+The DBAid Config Genie application queries localhost wmi information and loads the data into the DBAid management database `[dbo].[service]` table. It also outputs a markdown config file into the directory Config Genie is called from. The executable takes command line arguments. E.g., `dbaid.configg.exe -server "localhost" -db "_dbaid"`. The minimum number of switches is `-server` and `-db`. The list of valid switches is:
 
 ```
 -server = "SQL Instance Name"
@@ -198,7 +179,7 @@ As a SQL Agent job step:
 ```
 
 ## Extractor
-This is a [centralised] utility that decrypts the encrypted files created by the DBAid collector. It relies on having a SQL Server database containing private keys to the public keys used to encrypt the files. 
+This is a [centralised] utility that decrypts the encrypted files created by DBAid Collector. It relies on having a SQL Server database containing the private keys to the public keys used to encrypt the files. 
 
 Three files are required for the extractor utility:
 - dbaid.extractor.exe
@@ -388,11 +369,11 @@ SubDir=perf#perfdata
 ```
 
 ### Decrypt Attachments
-Once the attachments have been pulled from the emails, they can be decrypted. This can be done by running the DBAid extractor utility as a Windows scheduled task. 
+Once the attachments have been pulled from the emails, they can be decrypted. This can be done by running the DBAid Extractor utility as a Windows scheduled task. 
 
 Adjust the configuration file parameters as required. 
 
 ## Deprecated Components
-The `deprecated` schema in the DBAid database contains objects for an older monitoring system, some components of which are called by the DBAid collector. Thresholds & exclusions are managed via the `deprecated.tbparameters` table. These can be ignored or excluded by editing values in the `[dbo].[procedure]` in the `_dbaid` database.
+The `deprecated` schema in the DBAid database contains objects for an older monitoring system, some components of which are called by the DBAid collector. Thresholds & exclusions are managed via the `deprecated.tbparameters` table. These can be ignored or excluded by changing the `is_enabled` value in the `[dbo].[procedure]` table in the `_dbaid` database.
 
 [Home](./Home)
