@@ -13,6 +13,7 @@ Welcome to the DBAid wiki!
 * [Check_MK](./Architecture#checkmk-plugin)
    * [Parameters for Monitoring](./Architecture#parameters-for-monitoring)
       * [Default Parameters](./Architecture#default-parameters)
+      * [Monitoring Procedures](./Architecture#dboprocedure)
       * [Always On Availability Groups](./Architecture#dboconfigalwayson)
       * [Databases](./Architecture#dboconfigdatabase)
       * [Jobs](./Architecture#dboconfigjob)
