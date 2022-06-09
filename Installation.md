@@ -4,7 +4,7 @@
 * The DBAid Collector and Config Genie applications require a minimum of .NET 4.8. 
 * The DBAid Checkmk plugin
    * If using PowerShell script, requires PowerShell 4 or higher.
-   * If using VB script, no 
+   * If using VB script, no prerequisites.
 * The DBAid database has been tested with SQL Server 2016 and 2019. Older versions (pre 6.4.0) have been tested against SQL 2008 - 2019.
 * Monitored servers require access to an SMTP server if DBAid Collector is configured to email generated files.
 * A [central] database to store public/private key pairs for DBAid Collector.
