@@ -53,6 +53,7 @@ If you wish new all new jobs and databases to inherit custom default settings, y
 | DEFAULT_CHECKDB_FREQ | 170 | Default checkdb frequency in hours.|
 | DEFAULT_CHECKDB_STATE | WARNING | Default monitoring checkdb state change alert|
 | DEFAULT_BACKUP_STATE | WARNING | Default monitoring backup state change alert|
+| TENANT_NAME |  | Name of site/customer being monitored|
 
 #### `[dbo].[procedure]`
 There is an entry in this table for each stored procedure in the DBAid database. There are other stored procedures that enumerate procedures to execute from here (e.g., and primarily, the Checkmk plugin). 
